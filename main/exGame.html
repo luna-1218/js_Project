@@ -1,0 +1,77 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>똥현이 피하기</title>
+
+    <!-- Bootstrap -->
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+
+    <link rel="stylesheet" href="game.css" />
+  </head>
+
+  <body>
+    <div id="game-container" class="container text-center my-4">
+      <!-- 메인 화면 -->
+      <div id="main-screen" class="screen">
+        <h1 class="game-title">똥현이 피하기</h1>
+        <p class="subtitle">동현이를 피해라!</p>
+
+        <div class="high-score-box my-3">
+          최고 점수 :
+          <span id="main-high-score">0</span>
+        </div>
+
+        <!-- 시작 -->
+        <div class="my-4">
+          <button id="btn-start">START</button>
+        </div>
+
+        <!-- GUIDE / SETTING -->
+        <div class="d-grid gap-2 col-6 mx-auto my-4">
+          <button id="btn-guide" class="btn btn-outline-secondary btn-lg">
+            GUIDE
+          </button>
+
+          <button id="btn-settings" class="btn btn-outline-secondary btn-lg">
+            SETTING
+          </button>
+        </div>
+
+        <!-- 조작 방법 -->
+        <div class="controls-info border p-3 rounded mb-3">
+          <h5>조작 방법</h5>
+
+          <p class="mb-0">
+            W / ↑ : 점프 | A / ← : 왼쪽 이동 | D / → : 오른쪽 이동
+          </p>
+        </div>
+
+        <footer class="text-muted">Team : 권초현 · 김동현 · 조현재</footer>
+      </div>
+
+      <!-- 게임 화면 -->
+      <div id="game-screen" style="display: none">
+        <!-- 게임 정보 -->
+        <div id="game-info">
+          <div id="life">❤️❤️❤️❤️</div>
+          <div id="stage">STAGE 1</div>
+          <div id="timer">TIME : 45</div>
+          <div id="score-board">SCORE : <span id="score">0</span></div>
+        </div>
+        <!-- 게임판 -->
+        <div id="game-board">
+          <!-- 플레이어 -->
+          <div id="player"></div>
+        </div>
+      </div>
+    </div>
+
+    <script src="game.js"></script>
+  </body>
+</html>

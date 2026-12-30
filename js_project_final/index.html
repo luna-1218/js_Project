@@ -1,0 +1,233 @@
+<!DOCTYPE html>
+<html lang="ko">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+    <title>똥현이 피하기</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+    <div id="window-container">
+        <!-- 타이틀 바 -->
+        <div id="title-bar">
+            <span>똥현이 피하기</span>
+            <div>
+                <span class="win-btn">_</span>
+                <span class="win-btn">□</span>
+                <span class="win-btn" onclick="goToMain()">×</span>
+            </div>
+        </div>
+
+        <!-- 게임 및 메인 화면 영역 -->
+        <div id="screen">
+            <canvas id="gameCanvas" width="640" height="740"></canvas>
+
+            <!-- HUD (상단 게이지/정보) -->
+            <div id="hud" class="hidden">
+                <div><span id="hud-lives">❤️❤️❤️❤️</span></div>
+                <div>
+                    <span id="hud-mode-label">ST</span><span id="hud-stage">1</span> | ⏱<span id="hud-timer">45</span>s
+                </div>
+                <div>Score: <span id="hud-score">0</span></div>
+            </div>
+
+            <!-- 터치 조작 -->
+            <div id="touch-controls" class="hidden">
+                <div class="touch-group">
+                    <div class="touch-btn" id="btn-touch-left">◀</div>
+                    <div class="touch-btn" id="btn-touch-right">▶</div>
+                </div>
+                <div class="touch-group">
+                    <div class="touch-btn" id="btn-touch-jump">▲</div>
+                </div>
+            </div>
+
+            <!-- 메인 메뉴 -->
+            <div id="main-menu" class="overlay-screen">
+                <div class="main-title-container">
+                    <img id="title-face-left" class="title-face-img" src="face1.png" alt="face"
+                        onerror="this.style.display='none'; document.getElementById('emoji-left').style.display='inline';" />
+                    <span id="emoji-left" style="display:none;">💩</span>
+
+                    <h1>똥현이 피하기</h1>
+
+                    <img id="title-face-right" class="title-face-img" src="face1.png" alt="face"
+                        onerror="this.style.display='none'; document.getElementById('emoji-right').style.display='inline';" />
+                    <span id="emoji-right" style="display:none;">💩</span>
+                </div>
+
+                <p style="font-size: 13px; color: #666; margin-bottom: 8px">
+                    똥현이를 피해서 오래 살아남으세요
+                </p>
+
+                <p style="font-size: 14px; font-weight: bold; color: #3b5998; margin-bottom: 12px;">
+                    최고 점수: <span id="main-highscore">0</span>
+                </p>
+
+                <!-- 얼굴 선택 섹션 -->
+                <div class="face-select-container">
+                    <div class="face-title">얼굴 선택</div>
+                    <div class="face-options">
+                        <button class="face-btn active" onclick="selectFace('face1', this)">권초현</button>
+                        <button class="face-btn" onclick="selectFace('face2', this)">김동현</button>
+                        <button class="face-btn" onclick="selectFace('face3', this)">조현재</button>
+                    </div>
+                </div>
+
+                <div class="btn-group">
+                    <button class="btn-primary" onclick="startGame('STAGE')">스테이지 모드</button>
+                    <button class="btn-infinite" onclick="startGame('INFINITE')">무한 모드</button>
+                    <button onclick="showScreen('how-to-play')">게임 방법</button>
+                    <button onclick="showScreen('settings-menu')">설정</button>
+                </div>
+
+                <div class="info-box">
+                    
+                    <b>Team:</b> 권초현 · 김동현 · 조현재
+                </div>
+            </div>
+
+            <!-- 게임 방법 화면 -->
+            <div id="how-to-play" class="overlay-screen hidden">
+                <h2>게임 방법</h2>
+                <div class="info-box" style="max-height: 480px; overflow-y: auto">
+                    <b>기본 조작</b><br />
+                    - 이동: A / ← , D / →<br />
+                    - 점프: W / ↑<br />
+                    - 일시정지: ESC<br /><br />
+
+                    <b>게임 모드 안내</b><br />
+                    - <b>스테이지 모드 : </b> Stage 1 (30초) → Stage 2 (45초) → Stage 3 (60초)<br />
+                    - <b>무한 모드 : </b>영원한 시간이 주어진 생존 모드<br /><br />
+
+                    <b>아이템 효과</b><br />
+                    ❤️ 하트 (+1 생명) | 🛡️ 보호막 (1회 방어)<br />
+                    👟 운동화 (속도 증가) | 🕒 시계 (낙하 감속)<br />
+                    🍄 독버섯 (속도 감속) | 🔄 혼란 (조작 반전)<br />
+                    ☠️ 독약 (체력 -2)
+                </div>
+                <br />
+                <button onclick="showScreen('main-menu')">◀ 뒤로가기</button>
+            </div>
+
+            <!-- 설정 메뉴 -->
+            <div id="settings-menu" class="overlay-screen hidden">
+                <h2>⚙ 설정</h2>
+                <div class="setting-row">
+                    <span>배경음악</span>
+                    <button id="btn-bgm" style="width: 70px" onclick="toggleBGM()">ON</button>
+                </div>
+                <div class="setting-row">
+                    <span>효과음</span>
+                    <button id="btn-sfx" style="width: 70px" onclick="toggleSFX()">ON</button>
+                </div>
+                <div class="setting-row">
+                    <span>음량</span>
+                    <input type="range" id="vol-slider" min="0" max="100" value="70"
+                        onchange="updateVolume(this.value)" />
+                </div>
+                <br />
+                <button onclick="saveSettings()">저장 / 뒤로가기</button>
+            </div>
+
+            <!-- 스테이지 연출 화면 -->
+            <div id="stage-screen" class="overlay-screen hidden">
+                <h2 id="stage-title" style="color: #d9534f; font-size: 26px;">STAGE 1</h2>
+                <p id="stage-desc" style="color: #444; font-size: 14px; margin: 12px 0">설명</p>
+                <p style="font-weight: bold;">생명: <span id="stage-lives">❤️❤️❤️❤️</span></p>
+                <br />
+                <h1 id="stage-countdown" style="font-size: 56px; color: #d9534f">3</h1>
+            </div>
+
+            <!-- 일시정지 화면 -->
+            <div id="pause-screen" class="overlay-screen hidden">
+                <h2>PAUSE</h2>
+                <div class="btn-group">
+                    <button onclick="resumeGame()">이어하기</button>
+                    <button onclick="restartGame()">다시 시작</button>
+                    <button onclick="showScreen('settings-menu')">설정</button>
+                    <button onclick="goToMain()">메인 화면</button>
+                </div>
+            </div>
+
+            <!-- 게임 오버 화면 -->
+            <div id="gameover-screen" class="overlay-screen hidden gameover-style">
+                <div class="gameover-header">
+                    <h2>GAME OVER</h2>
+                    <p class="gameover-sub">똥현이에게 당했습니다</p>
+                </div>
+
+                <div class="stat-card-grid">
+                    <div class="stat-box main-stat">
+                        <span class="stat-label">FINAL SCORE</span>
+                        <span class="stat-value" id="go-score">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">HIGH SCORE</span>
+                        <span class="stat-value" id="go-highscore">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">REACHED STAGE</span>
+                        <span class="stat-value" id="go-stage">1</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">ITEMS</span>
+                        <span class="stat-value" id="go-items">0</span>
+                    </div>
+                    <div class="stat-box">
+                        <span class="stat-label">TIME</span>
+                        <span class="stat-value" id="go-time">00:00</span>
+                    </div>
+                </div>
+
+                <div class="btn-group" style="margin-top: 20px;">
+                    <button class="btn-primary" onclick="restartGame()">다시 도전하기</button>
+                    <button onclick="goToMain()">메인 화면으로</button>
+                </div>
+            </div>
+
+
+            <!-- 게임 클리어 화면 -->
+            <div id="clear-screen" class="overlay-screen hidden">
+                <div class="clear-container">
+
+                    <div class="clear-trophy">🏆</div>
+
+                    <h1>ALL CLEAR</h1>
+                    <h2>모든 스테이지 클리어</h2>
+                    <p>게임을 플레이해주셔서 감사합니다</p>
+
+                    <div class="clear-stats">
+                        <div>
+                            <span>최종 점수</span>
+                            <strong id="clear-score">0</strong>
+                        </div>
+
+                        <div>
+                            <span>수집 아이템</span>
+                            <strong id="clear-items">0개</strong>
+                        </div>
+
+                        <div>
+                            <span>생존 시간</span>
+                            <strong id="clear-time">00:00</strong>
+                        </div>
+                    </div>
+
+                    <div class="clear-buttons">
+                        <button onclick="restartGame()">다시 도전하기</button>
+                        <button onclick="goToMain()">메인 메뉴</button>
+                    </div>
+
+                </div>
+            </div>
+
+        </div>
+    </div>
+
+    <script src="script.js"></script>
+</body>
+
+</html>

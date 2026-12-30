@@ -1,0 +1,291 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>똥현이 피하기</title>
+    // 메인 화면
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="game.css" />
+
+    <style>
+      /* 4. 레트로 게임판 2번 스타일 */
+      #game-board {
+        position: relative;
+        width: 400px;
+        height: 600px;
+        margin: 0 auto;
+        overflow: hidden;
+        background-color: #f4f6f9;
+        background-image: radial-gradient(#dfe6e9 15%, transparent 16%);
+        background-size: 16px 16px;
+        border: 8px solid #2d3436;
+        outline: 4px solid #fdcb6e;
+        border-radius: 8px;
+        box-shadow: 6px 6px 0px #2d3436;
+      }
+
+      #player {
+        position: absolute;
+        bottom: 20px;
+        left: 180px;
+        width: 40px;
+        height: 40px;
+        background-color: #0984e3;
+        border: 3px solid #2d3436;
+        border-radius: 50%;
+        box-shadow: 3px 3px 0px #2d3436;
+      }
+
+      /* 플레이어 캐릭터 설정 */
+      #player {
+        position: absolute;
+        bottom: 20px;
+        left: 180px;
+        width: 40px;
+        height: 40px;
+        background-color: #3498db;
+        border-radius: 50%;
+      }
+
+      /* 떨어지는 똥 오브젝트 설정 */
+      .poop {
+        position: absolute;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        background-color: #8e44ad;
+        border-radius: 35% 35% 50% 50%;
+      }
+
+      /* =========================================================
+   [화면 꽉 차는 윈도우 스타일] Resized Classic Window Theme
+   ========================================================= */
+
+      /* 1. 전체 바깥 배경 (화면 중앙 정렬 및 여백 제거) */
+      html,
+      body {
+        width: 100%;
+        height: 100%;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        background-color: #1a1c23;
+        font-family: "Malgun Gothic", "Segoe UI", sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      /* 2. 메인 윈도우 창 틀 (가로/세로 폭 확 키움) */
+      #game-container {
+        width: 90%;
+        max-width: 1000px; /* 기존 440px -> 600px로 넉넉하게 확장 */
+        min-height: 850px; /* 세로 높이도 대폭 확대 */
+        background-color: #f7f7f8;
+        border: 2px solid #486582;
+        border-radius: 10px;
+        box-shadow: 0 15px 40px rgba(0, 0, 0, 0.6);
+        padding: 0 !important;
+        overflow: hidden;
+        display: flex;
+        flex-direction: column;
+      }
+
+      /* 2-1. 윈도우 상단 파란색 타이틀바 */
+      #game-container::before {
+        content: "💩 SUBERUNNER - 똥현이 피하기";
+        display: flex;
+        align-items: center;
+        background: linear-gradient(90deg, #4b6cb7 0%, #182848 100%);
+        color: #ffffff;
+        font-size: 16px;
+        font-weight: bold;
+        padding: 12px 20px;
+        border-bottom: 2px solid #33495f;
+      }
+
+      /* 3. 윈도우 내부 화면 컨텐츠 (여백을 알맞게 분배) */
+      #main-screen {
+        flex: 1;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        padding: 40px 40px 30px 40px !important;
+      }
+
+      /* 4. 타이틀 및 폰트 크기 확대 */
+      .game-title {
+        font-size: 34px !important;
+        font-weight: 800;
+        color: #222222;
+        margin-top: 10px;
+        margin-bottom: 8px;
+      }
+
+      .game-title::before,
+      .game-title::after {
+        content: " 💩 ";
+        font-size: 30px;
+      }
+
+      .subtitle {
+        font-size: 16px !important;
+        color: #666666;
+        margin-bottom: 10px;
+      }
+
+      .high-score-box {
+        font-size: 18px !important;
+        font-weight: bold;
+        color: #3b5998;
+        margin-bottom: 25px;
+      }
+
+      .high-score-box::before {
+        content: "🏆 ";
+      }
+
+      /* 5. 큼직하고 시원한 윈도우 스타일 버튼 */
+      #btn-start,
+      #btn-guide,
+      #btn-settings {
+        width: 100%;
+        background-color: #ffffff !important;
+        color: #111111 !important;
+        border: 2px solid #222222 !important;
+        border-radius: 10px !important;
+        font-size: 18px !important;
+        font-weight: bold !important;
+        padding: 14px 0 !important;
+        margin-bottom: 14px;
+        box-shadow: 0 3px 0px rgba(0, 0, 0, 0.1) !important;
+        transition: all 0.15s ease-in-out;
+        cursor: pointer;
+      }
+
+      /* Bootstrap d-grid 구조가 폭을 잡아먹는 문제 해결 */
+      .d-grid {
+        width: 100% !important;
+        gap: 0 !important;
+      }
+
+      #btn-start::before {
+        content: "▶ ";
+        font-size: 14px;
+      }
+      #btn-guide::before {
+        content: "📖 ";
+        font-size: 16px;
+      }
+      #btn-settings::before {
+        content: "⚙️ ";
+        font-size: 16px;
+      }
+
+      #btn-start:hover,
+      #btn-guide:hover,
+      #btn-settings:hover {
+        background-color: #f0f0f0 !important;
+        border-color: #000000 !important;
+      }
+
+      #btn-start:active,
+      #btn-guide:active,
+      #btn-settings:active {
+        background-color: #e0e0e0 !important;
+        transform: translateY(2px);
+      }
+
+      /* 6. 조작법 및 팀원 박스 (내부 텍스트 복구 및 꽉 차게 확장) */
+      .controls-info {
+        background-color: #ffffff !important;
+        border: 2px dashed #a0a0a0 !important;
+        border-radius: 10px !important;
+        padding: 16px 20px !important;
+        margin-top: 15px;
+        margin-bottom: 15px !important;
+        font-size: 14px !important;
+        color: #333333;
+        text-align: center;
+      }
+
+      .controls-info h5 {
+        font-size: 15px;
+        font-weight: bold;
+        margin-bottom: 6px;
+        color: #222222;
+      }
+
+      /* 7. 하단 풋터 */
+      footer {
+        font-size: 14px !important;
+        color: #666666 !important;
+        text-align: center;
+      }
+
+      /* 8. 게임 화면 플레이 영역 (#game-screen)도 동일 비율 확대 */
+      #game-screen {
+        padding: 20px 0;
+      }
+
+      #game-info {
+        width: 90%;
+        margin: 0 auto 15px auto;
+        display: flex;
+        justify-content: space-between;
+        background-color: #ffffff;
+        border: 2px solid #222222;
+        border-radius: 8px;
+        padding: 12px 20px;
+        font-weight: bold;
+        font-size: 16px;
+        color: #222222;
+      }
+
+      #game-board {
+        width: 90%;
+        height: 550px;
+        margin: 0 auto;
+        background-color: #ffffff;
+        border: 2px solid #222222;
+        border-radius: 8px;
+        position: relative;
+        overflow: hidden;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-container" class="container text-center my-4">
+      <!-- 1. 메인 화면 -->
+      <div id="main-screen" class="screen">
+        <h1 class="game-title">똥현이 피하기</h1>
+        <p class="subtitle">똥현이로부터 도망쳐!</p>
+
+        <div class="high-score-box my-3">
+          최고 점수 : <span id="main-high-score">0</span>
+        </div>
+
+        <div class="d-grid gap-2 col-6 mx-auto my-4">
+          <button id="btn-start" class="btn btn-primary btn-lg">START</button>
+          <button id="btn-guide" class="btn btn-outline-secondary btn-lg">
+            GUIDE
+          </button>
+          <button id="btn-settings" class="btn btn-outline-secondary btn-lg">
+            SETTING
+          </button>
+        </div>
+
+        <div class="controls-info border p-3 rounded mb-3">
+          <footer class="text-muted">Team : 권초현 · 김동현 · 조현재</footer>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>

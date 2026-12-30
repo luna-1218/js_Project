@@ -1,0 +1,158 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>똥현이 피하기</title>
+
+    <link
+      href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="game.css" />
+
+    <style>
+      #game-board {
+        position: relative;
+        width: 400px;
+        height: 600px;
+        background-color: #f7f7f7;
+        border: 2px solid #333;
+        overflow: hidden;
+        margin: 0 auto;
+      }
+
+      /* 플레이어 캐릭터 설정 */
+      #player {
+        position: absolute;
+        bottom: 20px;
+        left: 180px;
+        width: 40px;
+        height: 40px;
+        background-color: #3498db;
+        border-radius: 50%;
+      }
+
+      /* 떨어지는 똥 오브젝트 설정 */
+      .poop {
+        position: absolute;
+        top: 0;
+        width: 30px;
+        height: 30px;
+        background-color: #8e44ad;
+        border-radius: 35% 35% 50% 50%;
+      }
+
+      /* 전체 화면 */
+      body {
+        font-family: Arial, sans-serif;
+        text-align: center;
+        background-color: #eef2f5;
+        margin: 0;
+        padding: 20px;
+      }
+
+      /* START 버튼 */
+      #btn-start {
+        padding: 12px 55px;
+        font-size: 20px;
+        font-weight: bold;
+
+        background-color: #2ecc71;
+        color: white;
+
+        border: none;
+        border-radius: 8px;
+
+        cursor: pointer;
+
+        transition: all 0.2s;
+      }
+
+      #btn-start:hover {
+        background-color: #27ae60;
+        transform: scale(1.05);
+      }
+
+      /* 게임 전체 */
+      #game-container {
+        text-align: center;
+      }
+
+      /* 게임 제목 */
+      .game-title {
+        font-size: 40px;
+        font-weight: bold;
+      }
+
+      /* 부제목 */
+      .subtitle {
+        font-size: 20px;
+        color: #666;
+      }
+
+      /* 최고 점수 */
+      .high-score-box {
+        font-size: 20px;
+        font-weight: bold;
+      }
+
+      /* 조작 방법 박스 */
+      .controls-info {
+        background-color: white;
+        color: #666;
+        margin-top: 10px;
+      }
+
+      /* 안내문 */
+      .instructions {
+        color: #666;
+        margin-top: 10px;
+      }
+
+      #game-info {
+        width: 400px;
+        margin: 0 auto 10px;
+
+        display: flex;
+        justify-content: space-between;
+        align-items: center;
+
+        font-size: 18px;
+        font-weight: bold;
+      }
+    </style>
+  </head>
+  <body>
+    <div id="game-container" class="container text-center my-4">
+      <!-- 1. 메인 화면 -->
+      <div id="main-screen" class="screen">
+        <h1 class="game-title">똥현이 피하기</h1>
+        <p class="subtitle">똥현이를 피해라!</p>
+
+        <div class="high-score-box my-3">
+          최고 점수 : <span id="main-high-score">0</span>
+        </div>
+
+        <div class="d-grid gap-2 col-6 mx-auto my-4">
+          <button id="btn-start" class="btn btn-primary btn-lg">START</button>
+          <button id="btn-guide" class="btn btn-outline-secondary btn-lg">
+            GUIDE
+          </button>
+          <button id="btn-settings" class="btn btn-outline-secondary btn-lg">
+            SETTING
+          </button>
+        </div>
+
+        <div class="controls-info border p-3 rounded mb-3">
+          <h5>조작 방법</h5>
+          <p class="mb-0">
+            W / ↑ : 점프 | A / ← : 왼쪽 이동 | D / → : 오른쪽 이동
+          </p>
+        </div>
+
+        <footer class="text-muted">Team : 권초현 · 김동현 · 조현재</footer>
+      </div>
+    </div>
+  </body>
+</html>

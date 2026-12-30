@@ -1,0 +1,159 @@
+<!doctype html>
+<html lang="ko">
+  <head>
+    <meta charset="UTF-8" />
+    <title>게임판 디자인 스타일 비교</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        background-color: #eef2f5;
+        text-align: center;
+        padding: 20px;
+        margin: 0;
+      }
+
+      /* 3개 디자인을 가로로 정렬해주는 컨테이너 */
+      .preview-container {
+        display: flex;
+        justify-content: center;
+        gap: 30px;
+        flex-wrap: wrap;
+        margin-top: 20px;
+      }
+
+      .preview-box {
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+      }
+
+      .preview-title {
+        font-weight: bold;
+        font-size: 18px;
+        margin-bottom: 12px;
+        color: #333;
+      }
+
+      /* 기본 플레이어 / 똥 미니미 (확인용) */
+      .player-sample {
+        position: absolute;
+        bottom: 15px;
+        left: 100px;
+        width: 30px;
+        height: 30px;
+        background-color: #3498db;
+        border-radius: 50%;
+      }
+
+      .poop-sample {
+        position: absolute;
+        top: 40px;
+        left: 100px;
+        width: 25px;
+        height: 25px;
+        background-color: #8e44ad;
+        border-radius: 35% 35% 50% 50%;
+      }
+
+      /* -------------------------------------------
+     [스타일 1] 동글동글 둥근 액자 & 파스텔 그라데이션
+    ------------------------------------------- */
+      #board-style-1 {
+        position: relative;
+        width: 230px;
+        height: 350px;
+        overflow: hidden;
+
+        background: linear-gradient(180deg, #fbfcdb 0%, #f7f7f7 100%);
+        border: 6px solid #4a4a4a;
+        border-radius: 20px;
+        box-shadow:
+          0 10px 25px rgba(0, 0, 0, 0.15),
+          inset 0 0 15px rgba(0, 0, 0, 0.05);
+      }
+
+      /* -------------------------------------------
+     [스타일 2] 레트로 픽셀 프레임 & 격자 배경
+    ------------------------------------------- */
+      #board-style-2 {
+        position: relative;
+        width: 230px;
+        height: 350px;
+        overflow: hidden;
+
+        background-color: #f4f6f9;
+        background-image: radial-gradient(#dfe6e9 15%, transparent 16%);
+        background-size: 16px 16px;
+
+        border: 8px solid #2d3436;
+        outline: 4px solid #fdcb6e;
+        border-radius: 8px;
+        box-shadow: 6px 6px 0px #2d3436;
+      }
+
+      /* -------------------------------------------
+     [스타일 3] 네온 글로우 & 사이버 어두운 배경
+    ------------------------------------------- */
+      #board-style-3 {
+        position: relative;
+        width: 230px;
+        height: 350px;
+        overflow: hidden;
+
+        background: linear-gradient(180deg, #1e1e2f 0%, #2a2a40 100%);
+
+        border: 4px solid #a29bfe;
+        border-radius: 16px;
+        box-shadow:
+          0 0 15px rgba(162, 155, 254, 0.5),
+          0 0 30px rgba(108, 92, 231, 0.3),
+          inset 0 0 15px rgba(0, 0, 0, 0.5);
+      }
+
+      /* 스타일 3번용 야광 플레이어/똥 (어두운 배경용) */
+      #board-style-3 .player-sample {
+        background-color: #00cec9;
+        box-shadow: 0 0 8px #00cec9;
+      }
+      #board-style-3 .poop-sample {
+        background-color: #fd79a8;
+        box-shadow: 0 0 8px #fd79a8;
+      }
+    </style>
+  </head>
+  <body>
+    <h2>🎨 게임판 디자인 3종 미리보기</h2>
+    <p style="color: #666">
+      실제 게임 크기를 축소하여 비교하기 쉽게 만든 샘플입니다.
+    </p>
+
+    <div class="preview-container">
+      <!-- 1번 미리보기 -->
+      <div class="preview-box">
+        <div class="preview-title">1. 동글동글 둥근 액자</div>
+        <div id="board-style-1">
+          <div class="poop-sample"></div>
+          <div class="player-sample"></div>
+        </div>
+      </div>
+
+      <!-- 2번 미리보기 -->
+      <div class="preview-box">
+        <div class="preview-title">2. 레트로 픽셀 프레임</div>
+        <div id="board-style-2">
+          <div class="poop-sample"></div>
+          <div class="player-sample"></div>
+        </div>
+      </div>
+
+      <!-- 3번 미리보기 -->
+      <div class="preview-box">
+        <div class="preview-title">3. 네온 글로우 (어두운 배경)</div>
+        <div id="board-style-3">
+          <div class="poop-sample"></div>
+          <div class="player-sample"></div>
+        </div>
+      </div>
+    </div>
+  </body>
+</html>
